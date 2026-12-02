@@ -29,7 +29,10 @@ export function CourseCard({ course }: { course: Course }) {
   const Icon = ICONS[course.icon] ?? Brain;
 
   return (
-    <a href="/courses" className="card card-hover group flex h-[332px] flex-col overflow-hidden">
+    <a
+      href={`/courses/${course.id}`}
+      className="card card-hover group flex h-[332px] flex-col overflow-hidden"
+    >
       <div
         className="relative h-[104px] shrink-0 overflow-hidden rounded-t-lg"
         style={{

@@ -49,8 +49,13 @@ The public website is an **organizational and marketing surface**. The **mobile 
 |---|---|---|
 | `/` | Implemented | Complete homepage, 16 sections |
 | `/courses`, `/search`, `/register`, `/sign-in`, `/about`, `/events`, `/blog`, `/features/*`, `/legal/*`, `/for-business`, `/for-students`, `/for-instructors`, `/degrees`, `/executive-education`, `/partnerships`, `/support`, `/testimonials`, `/platform/how-it-works`, `/app-mobile`, `/offers`, `/courses/subjects`, `/courses/learning-paths` | **404** | Linked from the header, hero, footer and CTAs but not built |
-| `/search`, `/admin-panel` (legacy `src/pages`) | 404 | Legacy Pages Router files that do not route in the App Router build |
-| `/api/content/pages` (legacy) | 404 | Dead code; references an undefined `handler` object |
+| `/courses`, `/courses/[slug]`, `/courses/subjects`, `/courses/learning-paths` | 200 | Catalogue, 15 course detail pages, subject and path directories |
+| `/search`, `/register`, `/sign-in`, `/support`, `/about`, `/events`, `/testimonials`, `/blog`, `/app-mobile` | 200 | Public pages |
+| `/for-students`, `/for-instructors`, `/for-business`, `/partnerships`, `/degrees`, `/executive-education` | 200 | Audience pages |
+| `/features` + five feature detail pages | 200 | Feature pages |
+| `/legal/terms`, `/legal/privacy`, `/legal/cookies`, `/legal/accessibility`, `/legal/refund` | 200 | Draft legal pages (entity details pending) |
+| `/platform/how-it-works` | 200 | Platform explainer |
+| any unmatched route | 404 | Branded `src/app/not-found.tsx` |
 
 ### 2.3 Homepage sections (in render order)
 
@@ -77,8 +82,7 @@ The public website is an **organizational and marketing surface**. The **mobile 
 
 - `src/lib/content/courses.ts` — `Course` type, 5 subject tabs, 15 courses. Every course is a design placeholder (invented titles, durations, institutions such as "L-ARC Faculty of Computing").
 - `src/lib/content/storage.ts` — CMS types (`PageContent`, `SectionContent`, `SEOConfig`, `ContentState`), section ordering and default homepage content. Functions such as `updatePage`, `addSection` and `togglePublish` are empty stubs. There is no persistence layer.
-- `src/pages/api/content/pages.ts` — legacy API route, non-functional.
-- `src/pages/admin-panel/page.tsx`, `src/pages/search/page.tsx` — legacy placeholder pages, not routed.
+- The legacy `src/pages` directory (search, admin panel, invalid API route) was removed on 2 December 2026. Every route now lives in `src/app`.
 
 ### 2.5 Implemented interaction and accessibility behaviour
 
@@ -227,7 +231,7 @@ Not recorded anywhere: prices, discounts, refund window, currency strategy, tax 
 | P0 | All internal links except `/` return 404 | Site appears broken to any visitor who clicks |
 | P0 | ~~Placeholder statistics, testimonials, events and ratings published as fact~~ — **resolved 1 Dec 2026**: replaced with neutral default copy | Re-add only with verified, dated sources |
 | P0 | No legal pages behind footer links | Compliance blocker for accounts/payments |
-| P1 | Legacy `src/pages` routes (search, admin, API) are dead code | Confusing maintenance; API file is invalid TypeScript |
+| P1 | ~~Legacy `src/pages` routes are dead code~~ — **resolved 2 Dec 2026**: directory removed | — |
 | P1 | Duplicate `metadata` exports in `layout.tsx` and `page.tsx` | Inconsistent titles/descriptions |
 | P1 | Store buttons link to generic app stores | Misleading until an app exists |
 | P1 | No real course data model or backend | Blocks every learner feature |

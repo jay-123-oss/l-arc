@@ -9,28 +9,28 @@ import { Menu, X, Search, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 const SUBJECTS = [
-  { label: "Artificial Intelligence", href: "/courses/subjects" },
-  { label: "Computer Science", href: "/courses/subjects" },
-  { label: "Data Science", href: "/courses/subjects" },
-  { label: "Business", href: "/courses/subjects" },
-  { label: "Design", href: "/courses/subjects" },
-  { label: "Healthcare", href: "/courses/subjects" },
+  { label: "Artificial Intelligence", href: "/courses?subject=Artificial%20Intelligence" },
+  { label: "Computer Science", href: "/courses?subject=Computer%20Science" },
+  { label: "Data Science", href: "/courses?subject=Data%20Science" },
+  { label: "Business", href: "/courses?subject=Business" },
+  { label: "Design", href: "/courses?subject=Design" },
+  { label: "Healthcare", href: "/courses?subject=Healthcare" },
 ];
 
 const WAYS = [
   { label: "All courses", href: "/courses" },
-  { label: "Professional certificates", href: "/courses" },
-  { label: "MicroMasters programs", href: "/courses" },
+  { label: "Subjects", href: "/courses/subjects" },
+  { label: "Learning paths", href: "/courses/learning-paths" },
   { label: "Executive education", href: "/executive-education" },
-  { label: "Bachelor's & master's", href: "/degrees" },
+  { label: "Degrees", href: "/degrees" },
 ];
 
 const POPULAR = [
-  { label: "Python", href: "/courses" },
-  { label: "Machine learning", href: "/courses" },
-  { label: "Web development", href: "/courses" },
-  { label: "Product management", href: "/courses" },
-  { label: "UI/UX design", href: "/courses" },
+  { label: "Python", href: "/search?q=Python" },
+  { label: "Machine learning", href: "/search?q=Machine" },
+  { label: "Web development", href: "/search?q=Web" },
+  { label: "Product management", href: "/search?q=Product" },
+  { label: "UI/UX design", href: "/search?q=Design" },
 ];
 
 export function Header() {

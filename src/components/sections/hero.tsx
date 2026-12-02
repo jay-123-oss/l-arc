@@ -20,7 +20,7 @@ export function Hero() {
       <div className="shell">
         <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
           <h2 className="h2 max-w-[20ch] text-ink">Explore top courses</h2>
-          <Link href="/search" className="link-arrow shrink-0 text-sm md:text-base">
+          <Link href="/courses" className="link-arrow shrink-0 text-sm md:text-base">
             Explore all courses and programs
           </Link>
         </div>
