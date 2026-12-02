@@ -1,0 +1,398 @@
+@import "tailwindcss";
+
+/* L-ARC design system — matched to edX.org's live design language:
+   ink #00262B, warm putty surfaces, cyan accent, teal links,
+   12px cards, 94px pill buttons, Inter with 900-weight display headings. */
+
+@theme {
+  /* Brand */
+  --color-ink: #00262b;
+  --color-ink-2: #00343b;
+  --color-ink-3: #00525c;
+
+  --color-teal: #00698f;
+  --color-teal-dark: #00506d;
+  --color-cyan: #04c5e7;
+  --color-cyan-dark: #00a7c4;
+  --color-brand: #d64000;
+  --color-brand-dark: #b23500;
+  --color-brand-soft: #fdf1ea;
+
+  /* Putty surfaces */
+  --color-putty-50: #f9f8f6;
+  --color-putty-100: #f3f1ed;
+  --color-putty-200: #edebe3;
+  --color-putty-300: #e3e0d5;
+
+  --color-paper: #ffffff;
+  --color-muted: #4a5b5e;
+
+  /* Text */
+  --color-heading: #00262b;
+  --color-body: #00262b;
+
+  /* Lines */
+  --color-line: #edebe3;
+  --color-line-strong: #e3e0d5;
+
+  /* Radii */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-pill: 94px;
+
+  --font-sans: var(--font-inter), "Helvetica Neue", Arial, sans-serif;
+
+  /* Legacy aliases used by admin/search pages + shared helpers */
+  --color-primary: #00262b;
+  --color-primary-light: #edebe3;
+  --color-accent: #00698f;
+  --color-accent-light: #f3f1ed;
+  --color-bg-soft: #f3f1ed;
+  --color-bg-section: #f9f8f6;
+  --color-border: #edebe3;
+  --color-border-soft: #f3f1ed;
+
+  --ease-edx: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background: var(--color-paper);
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  ::selection {
+    background: var(--color-cyan);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 3px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--color-heading);
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.1;
+    text-wrap: balance;
+  }
+
+  a {
+    color: var(--color-teal);
+  }
+}
+
+/* ---------- Layout ---------- */
+
+.shell {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@media (min-width: 768px) {
+  .shell {
+    padding-inline: 2rem;
+  }
+}
+
+/* ---------- Type scale (edX: 30 / 36 / 44, weights 700–900) ---------- */
+
+.display {
+  font-size: clamp(2rem, 4.2vw, 2.75rem); /* 32 → 44 */
+  line-height: 1.09;
+  letter-spacing: -0.022em;
+  font-weight: 900;
+}
+
+.h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.25rem); /* 28 → 36 */
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.h2-xl {
+  font-weight: 900;
+  font-style: italic;
+  letter-spacing: -0.022em;
+}
+
+/* edX quiet heading: 30px, 700, centered (testimonials block) */
+.h2-sm {
+  font-size: clamp(1.5rem, 2.6vw, 1.875rem); /* 24 → 30 */
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  font-weight: 700;
+}
+
+/* edX campaign hero type: 56px, 900, italic */
+.hero-title {
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  font-weight: 900;
+  font-style: italic;
+}
+
+.h3 {
+  font-size: 1.5rem; /* 24 */
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--color-teal);
+}
+
+/* Underlined edX link */
+.link-arrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--color-ink);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  transition: color 0.2s var(--ease-edx);
+}
+
+.link-arrow:hover {
+  color: var(--color-teal);
+}
+
+/* ---------- Buttons: 94px pills ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 44px;
+  padding: 0 1.5rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid transparent;
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1;
+  transition: background-color 0.2s var(--ease-edx), color 0.2s var(--ease-edx),
+    border-color 0.2s var(--ease-edx);
+  white-space: nowrap;
+}
+
+.btn-red {
+  background: var(--color-brand);
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+.btn-red:hover {
+  background: var(--color-brand-dark);
+  border-color: var(--color-brand-dark);
+}
+
+.btn-ink {
+  background: var(--color-ink);
+  color: #fff;
+  border-color: var(--color-ink);
+}
+
+.btn-ink:hover {
+  background: #fff;
+  color: var(--color-ink);
+}
+
+.btn-white-brand {
+  background: #fff;
+  color: var(--color-brand);
+  border-color: #fff;
+}
+
+.btn-white-brand:hover {
+  background: var(--color-brand);
+  color: #fff;
+  border-color: var(--color-brand);
+}
+
+.btn-outline {
+  background: #fff;
+  color: var(--color-ink);
+  border-color: var(--color-ink);
+}
+
+.btn-outline:hover {
+  background: var(--color-ink);
+  color: #fff;
+}
+
+.btn-outline-light {
+  background: transparent;
+  color: #fff;
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.btn-outline-light:hover {
+  background: #fff;
+  color: var(--color-ink);
+  border-color: #fff;
+}
+
+.btn-cyan {
+  background: var(--color-cyan);
+  color: var(--color-ink);
+  border-color: var(--color-cyan);
+}
+
+.btn-cyan:hover {
+  background: var(--color-cyan-dark);
+  border-color: var(--color-cyan-dark);
+}
+
+.btn-sm {
+  height: 36px;
+  padding: 0 1rem;
+  font-size: 0.875rem;
+}
+
+.btn-lg {
+  height: 52px;
+  padding: 0 1.9rem;
+  font-size: 1.125rem;
+}
+
+/* ---------- Cards: 12px radius, putty border ---------- */
+
+.card {
+  background: #fff;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  transition: border-color 0.2s var(--ease-edx),
+    box-shadow 0.25s var(--ease-edx);
+}
+
+.card-hover:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: 0 14px 34px -26px rgb(0 38 43 / 0.55);
+}
+
+/* ---------- Chips: 12px radius, 12px type ---------- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  height: 31px;
+  padding: 0 0.55rem;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--color-ink);
+  font-size: 0.75rem;
+  line-height: 1;
+  transition: border-color 0.2s var(--ease-edx),
+    background-color 0.2s var(--ease-edx), color 0.2s var(--ease-edx);
+}
+
+.chip:hover {
+  border-color: var(--color-line-strong);
+  background: var(--color-putty-50);
+}
+
+.chip-active {
+  border-color: var(--color-ink);
+}
+
+/* Program-type badge on cards — edX's 94px putty pill */
+.type-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: var(--radius-pill);
+  background: var(--color-putty-200);
+  padding: 2px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--color-ink);
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes float-slow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.float-slow {
+  animation: float-slow 7s ease-in-out infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 38s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(0 38 43 / 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
