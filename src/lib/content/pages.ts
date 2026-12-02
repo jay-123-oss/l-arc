@@ -69,7 +69,7 @@ export const PAGES: Record<string, PageContent> = {
       "Pick a subject, follow a structured path, and practise in the same place you learn. Bring questions to instructors and mentors instead of collecting them.",
     actions: [
       { label: "Browse courses", href: "/courses", variant: "ink" },
-      { label: "Create a free account", href: "/register", variant: "red" },
+      { label: "Register your interest", href: "/register", variant: "red" },
     ],
     sections: [
       {
@@ -318,7 +318,7 @@ export const PAGES: Record<string, PageContent> = {
     ],
     actions: [
       { label: "See events", href: "/events", variant: "ink" },
-      { label: "Create an account", href: "/register", variant: "outline" },
+      { label: "Register your interest", href: "/register", variant: "outline" },
     ],
   },
 
@@ -430,7 +430,7 @@ export const PAGES: Record<string, PageContent> = {
       },
     ],
     actions: [
-      { label: "Create an account", href: "/register", variant: "ink" },
+      { label: "Register your interest", href: "/register", variant: "ink" },
       { label: "Use the web platform", href: "/courses", variant: "outline" },
     ],
   },
@@ -500,7 +500,7 @@ export const PAGES: Record<string, PageContent> = {
       },
     ],
     actions: [
-      { label: "Create an account", href: "/register", variant: "ink" },
+      { label: "Register your interest", href: "/register", variant: "ink" },
       { label: "Read about the platform", href: "/platform/how-it-works", variant: "outline" },
     ],
     note: "A support email address will be published once it exists.",
@@ -577,24 +577,28 @@ export const PAGES: Record<string, PageContent> = {
     lede:
       "What this website collects, why, and what it does not do. Being finalised alongside the platform's account system.",
     sections: [
-      {
+            {
         heading: "What this site collects now",
         bullets: [
+          "If you register your interest: the name and email address you enter",
+          "That entry is stored in a Cloudflare D1 database operated for this site",
+          "The email is used to contact you about enrolment and platform updates",
           "No analytics or advertising trackers are installed",
-          "No cookies are set for tracking",
-          "Form fields on preview pages are not submitted anywhere",
+          "No passwords are collected, because accounts are not open yet",
         ],
       },
+
       {
         heading: "What will be collected at launch",
         body: [
           "Account details, course progress, submissions and support messages will be stored to run the service. The policy will state retention periods, processors and how to request deletion before enrolment opens.",
         ],
       },
+
       {
         heading: "Your control",
         body: [
-          "A deletion and export route will be published with the account system. Until then, nothing is being collected by this site.",
+          "You can ask for your registration to be removed at any time by replying to any email you receive from L-ARC. A self-service deletion and export route will be published with the account system.",
         ],
       },
     ],
@@ -616,9 +620,9 @@ export const PAGES: Record<string, PageContent> = {
         ],
       },
       {
-        heading: "Preview forms",
+        heading: "The registration form",
         body: [
-          "Some pages describe forms that are not connected to a backend yet. Nothing you type there is transmitted or stored on a server.",
+          "Registering your interest sends your name and email to this site's server, where they are stored in a database so we can contact you. No cookie is set by that form, and the sign-in form does not submit anything because accounts are not live.",
         ],
       },
     ],
@@ -819,7 +823,7 @@ export const PAGES: Record<string, PageContent> = {
     ],
     note: "Nothing is scheduled yet. Announcements go to registered learners first.",
     actions: [
-      { label: "Create an account", href: "/register", variant: "ink" },
+      { label: "Register your interest", href: "/register", variant: "ink" },
       { label: "See live classes", href: "/features/live-classes", variant: "outline" },
     ],
   },

@@ -25,10 +25,11 @@ export function Events() {
             </p>
             <p className="mt-2 max-w-[62ch] text-sm leading-relaxed text-muted">
               Workshops, hackathons and live classes are announced to registered
-              learners first. Create a free account to hear about the next one.
+              learners first. Register your interest and we will tell you about
+              the next one.
             </p>
             <Link href="/register" className="btn btn-ink btn-sm mt-6 inline-flex">
-              Create a free account
+              Register your interest
             </Link>
           </div>
         </Reveal>

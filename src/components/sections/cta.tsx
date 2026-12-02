@@ -13,14 +13,14 @@ export function CTA() {
             Start with one course. Keep what you build.
           </h2>
           <p className="mt-3 max-w-lg text-base text-white/70">
-            Create a free account to explore the catalogue, join a live session
-            and see how L-ARC fits the way you learn.
+            Register your interest to explore the catalogue today, and we will
+            tell you when enrolment opens.
           </p>
         </Reveal>
 
         <Reveal delay={0.08} className="flex shrink-0 flex-col gap-3 sm:flex-row">
           <Link href="/register" className="btn btn-red">
-            Join for free
+            Register your interest
           </Link>
           <Link href="/courses" className="btn btn-outline-light">
             Explore courses

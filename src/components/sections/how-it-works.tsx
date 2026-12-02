@@ -11,7 +11,7 @@ const STEPS = [
   },
   {
     title: "Register",
-    body: "Create a free account and enrol in the course or program that fits your schedule.",
+    body: "Register your interest and we will tell you when enrolment opens for the course or program that fits your schedule.",
   },
   {
     title: "Learn & practise",

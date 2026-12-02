@@ -4,15 +4,16 @@ import { SiteShell } from "@/components/layout/site-shell";
 import { AuthForm } from "@/components/forms/auth-form";
 
 export const metadata: Metadata = {
-  title: "Create a free account | L-ARC",
-  description: "Register for an L-ARC account to explore courses, live classes and practice.",
+  title: "Register your interest | L-ARC",
+  description:
+    "Register your interest in L-ARC courses and we will tell you when enrolment opens.",
 };
 
 const POINTS = [
-  "Explore every course in the catalogue",
-  "Join live classes and workshops when they are scheduled",
-  "Keep project work and a record of what you completed",
-  "Get announcements before public enrolment opens",
+  "Be told when enrolment opens for the first cohorts",
+  "Hear about live classes and workshops before they are public",
+  "Get updates on the course catalogue and the mobile app",
+  "No payment and no password — an account comes later",
 ];
 
 export default function RegisterPage() {
@@ -24,12 +25,12 @@ export default function RegisterPage() {
             Register
           </p>
           <h1 className="display mt-3 max-w-[18ch] text-ink">
-            Create a free account
+            Register your interest
           </h1>
           <p className="mt-4 max-w-[52ch] text-base leading-relaxed text-ink/80">
-            One account covers courses, practice, live sessions and mentorship.
-            Registration is free; individual programmes are priced separately
-            when they open.
+            Accounts are not open yet. Leave your name and email and we will write
+            when enrolment starts — one account will then cover courses, practice,
+            live sessions and mentorship.
           </p>
 
           <ul className="mt-6 space-y-2.5">
@@ -45,10 +46,11 @@ export default function RegisterPage() {
           </ul>
 
           <p className="mt-8 text-sm text-muted">
-            Already registered?{" "}
+            Already registered for updates?{" "}
             <Link href="/sign-in" className="font-semibold text-teal hover:underline">
               Sign in
-            </Link>
+            </Link>{" "}
+            opens when accounts do.
           </p>
         </div>
 

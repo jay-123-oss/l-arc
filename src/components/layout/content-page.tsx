@@ -121,7 +121,7 @@ export function ContentPage({ slug }: { slug: string }) {
                   Browse courses
                 </Link>
                 <Link href="/register" className={cn(VARIANTS.outline, "w-full justify-center")}>
-                  Create a free account
+                  Register your interest
                 </Link>
               </div>
               {page.note && (

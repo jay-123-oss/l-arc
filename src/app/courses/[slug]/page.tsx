@@ -143,7 +143,7 @@ export default async function CoursePage({
                 </div>
               </dl>
               <Link href="/register" className="btn btn-ink mt-5 w-full justify-center">
-                Create a free account
+                Register your interest
               </Link>
               <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-muted">
                 Pricing is not published yet. Nothing on this page is a live

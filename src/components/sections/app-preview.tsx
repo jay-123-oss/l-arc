@@ -36,7 +36,7 @@ export function AppPreview() {
           <div className="mt-8 max-w-md rounded-lg border border-line bg-putty-50 p-5">
             <p className="text-sm font-bold text-ink">Coming soon on iOS and Android</p>
             <p className="mt-1.5 text-sm leading-relaxed text-muted">
-              The app is in development. Create a free account and we will tell
+              The app is in development. Register your interest and we will tell
               you when it launches.
             </p>
             <Link href="/register" className="link-arrow mt-3 inline-flex text-sm">

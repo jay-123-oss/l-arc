@@ -27,7 +27,7 @@ export default function SignInPage() {
           <p className="mt-6 text-sm text-muted">
             New to L-ARC?{" "}
             <Link href="/register" className="font-semibold text-teal hover:underline">
-              Create a free account
+              Register your interest
             </Link>
           </p>
 
