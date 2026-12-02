@@ -116,8 +116,13 @@ export async function sendLeadNotification(
 <p><strong>Source:</strong> ${escapeHtml(lead.source)}</p>`,
       }),
     });
+    if (!response.ok) {
+      // Visible in the Worker logs so a delivery rejection is diagnosable.
+      console.error("Resend rejected the notification", response.status, await response.text());
+    }
     return response.ok;
-  } catch {
+  } catch (error) {
+    console.error("Resend notification failed", error);
     return false;
   }
 }

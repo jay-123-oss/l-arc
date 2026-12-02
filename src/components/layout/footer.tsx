@@ -44,7 +44,10 @@ const COLUMNS = [
       { label: "For business", href: "/for-business" },
       { label: "Blog", href: "/blog" },
       { label: "Careers", href: "/about" },
-      { label: "Contact", href: "/support" },
+      {
+        label: "Contact",
+        href: "mailto:jaydeepprajapati30941@gmail.com",
+      },
     ],
   },
 ];
@@ -70,6 +73,13 @@ export default function Footer() {
               organizations — courses, live classes, workshops and hands-on
               practice in one place.
             </p>
+
+            <a
+              href="mailto:jaydeepprajapati30941@gmail.com"
+              className="mt-4 inline-flex text-sm font-semibold text-white/80 underline-offset-4 transition-colors hover:text-white hover:underline"
+            >
+              jaydeepprajapati30941@gmail.com
+            </a>
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-4 lg:col-span-8">

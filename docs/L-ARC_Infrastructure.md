@@ -12,7 +12,7 @@ here is not implemented.
 | Site runtime | Cloudflare Workers (Next.js 16.4.6 via `@opennextjs/cloudflare` 1.20.12) | Build verified locally; preview deploy blocked by a Sites connection error |
 | Database | Cloudflare D1, binding `DB` | Provisioned for the **preview** environment |
 | File storage | Cloudflare R2, binding `FILES` | Binding present in local config, unused by the app |
-| Email | Resend (transactional HTTP API) | Code ready, needs `RESEND_API_KEY` |
+| Email | Resend (transactional HTTP API) | Key configured; delivery restricted until a domain is verified |
 
 Deployment is prepared by `sites_prepare_next`, which writes
 `freebuff.wrangler.jsonc` (local) and `freebuff-sites-build/manifest.json`
@@ -57,6 +57,25 @@ CREATE TABLE IF NOT EXISTS leads (
 
 Secrets belong in Sites → Secrets (or `wrangler secret put`), never in the repo.
 
+### Configured secrets (preview)
+
+`RESEND_API_KEY`, `ADMIN_KEY` and `LEAD_NOTIFY_EMAIL` are set for the preview
+environment. They are not repeated here.
+
+### Email delivery limitation
+
+Without a verified sending domain, Resend (403 `validation_error`) only delivers
+to the address that owns the API key's account. A notification to any other
+inbox is rejected; the registration is still stored and the rejection is written
+to the Worker log. To deliver to `LEAD_NOTIFY_EMAIL` either:
+
+1. verify a domain at resend.com/domains and set `RESEND_FROM` to an address on
+   that domain, or
+2. point `LEAD_NOTIFY_EMAIL` at the Resend account's own address.
+
+The API key supplied is send-only (`restricted_api_key`), so it cannot read
+domains or other account data.
+
 ## Local development
 
 `next.config.ts` calls `initOpenNextCloudflareForDev({ configPath:
@@ -78,5 +97,5 @@ Verification performed against a local workerd instance:
 - User accounts, passwords, sessions, course progress
 - Payments
 - R2 uploads
-- Owner notification until the Resend key and inbox are configured
+- Owner notification to a non-account inbox (blocked by the unverified domain)
 - Production deployment

@@ -469,7 +469,7 @@ export const PAGES: Record<string, PageContent> = {
       {
         heading: "Contact",
         body: [
-          "Support channels are being set up alongside the first cohorts. Until a support address is published, use the questions below and register for updates.",
+          "Write to jaydeepprajapati30941@gmail.com for support, enrolment questions or partnership enquiries. Every message goes to that inbox and is answered from it.",
         ],
       },
     ],
@@ -503,7 +503,7 @@ export const PAGES: Record<string, PageContent> = {
       { label: "Register your interest", href: "/register", variant: "ink" },
       { label: "Read about the platform", href: "/platform/how-it-works", variant: "outline" },
     ],
-    note: "A support email address will be published once it exists.",
+    note: "Support is handled by email at jaydeepprajapati30941@gmail.com.",
   },
 
   events: {
@@ -598,11 +598,11 @@ export const PAGES: Record<string, PageContent> = {
       {
         heading: "Your control",
         body: [
-          "You can ask for your registration to be removed at any time by replying to any email you receive from L-ARC. A self-service deletion and export route will be published with the account system.",
+          "You can ask for your registration to be removed at any time by replying to any email you receive from L-ARC, or by writing to jaydeepprajapati30941@gmail.com. A self-service deletion and export route will be published with the account system.",
         ],
       },
     ],
-    note: "Draft — the final policy will name the data controller and contact address.",
+    note: "Draft — contact for data requests: jaydeepprajapati30941@gmail.com. The final policy will name the data controller.",
   },
 
   "legal/cookies": {
