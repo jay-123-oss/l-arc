@@ -85,7 +85,12 @@ export async function syncStoreFromNeon(): Promise<void> {
   const sql = getDb();
   if (!sql) return;
 
-  await ensureNeonSeeded();
+  try {
+    await ensureNeonSeeded();
+  } catch (err) {
+    console.warn("Neon sync skipped (falling back to local store):", err instanceof Error ? err.message : err);
+    return;
+  }
   const s = store();
 
   const [insRows, crsRows, evtRows, artRows, pgRows, enqRows, regRows] = await Promise.all([
@@ -237,27 +242,39 @@ export async function syncStoreFromNeon(): Promise<void> {
 export async function insertEnquiryNeon(q: Enquiry): Promise<void> {
   const sql = getDb();
   if (!sql) return;
-  await sql`
-    INSERT INTO enquiries (id, kind, name, email, phone, organisation, subject, message, status, created_at)
-    VALUES (${q.id}, ${q.kind}, ${q.name}, ${q.email}, ${q.meta ? JSON.stringify(q.meta) : null}, ${q.organisation ?? null}, ${q.subject}, ${q.message}, ${q.status}, ${q.createdAt})
-  `;
+  try {
+    await sql`
+      INSERT INTO enquiries (id, kind, name, email, phone, organisation, subject, message, status, created_at)
+      VALUES (${q.id}, ${q.kind}, ${q.name}, ${q.email}, ${q.meta ? JSON.stringify(q.meta) : null}, ${q.organisation ?? null}, ${q.subject}, ${q.message}, ${q.status}, ${q.createdAt})
+    `;
+  } catch (err) {
+    console.warn("Neon insertEnquiryNeon skipped:", err instanceof Error ? err.message : err);
+  }
 }
 
 export async function insertRegistrationNeon(r: EventRegistration): Promise<void> {
   const sql = getDb();
   if (!sql) return;
-  await sql`
-    INSERT INTO registrations (id, event_id, name, email, team_name, members, created_at)
-    VALUES (${r.id}, ${r.eventId}, ${r.name}, ${r.email}, ${r.teamName ?? null}, ${JSON.stringify(r.organisation ? [r.organisation] : [])}::jsonb, ${r.createdAt})
-  `;
+  try {
+    await sql`
+      INSERT INTO registrations (id, event_id, name, email, team_name, members, created_at)
+      VALUES (${r.id}, ${r.eventId}, ${r.name}, ${r.email}, ${r.teamName ?? null}, ${JSON.stringify(r.organisation ? [r.organisation] : [])}::jsonb, ${r.createdAt})
+    `;
+  } catch (err) {
+    console.warn("Neon insertRegistrationNeon skipped:", err instanceof Error ? err.message : err);
+  }
 }
 
 export async function insertNewsletterNeon(id: string, email: string, createdAt: string): Promise<void> {
   const sql = getDb();
   if (!sql) return;
-  await sql`
-    INSERT INTO newsletter_subscribers (id, email, created_at)
-    VALUES (${id}, ${email}, ${createdAt})
-    ON CONFLICT (email) DO NOTHING
-  `;
+  try {
+    await sql`
+      INSERT INTO newsletter_subscribers (id, email, created_at)
+      VALUES (${id}, ${email}, ${createdAt})
+      ON CONFLICT (email) DO NOTHING
+    `;
+  } catch (err) {
+    console.warn("Neon insertNewsletterNeon skipped:", err instanceof Error ? err.message : err);
+  }
 }
