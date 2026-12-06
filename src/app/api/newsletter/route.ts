@@ -1,4 +1,7 @@
 import { NextResponse } from "next/server";
+import { newId } from "@/lib/store";
+import { insertNewsletterNeon } from "@/lib/db-sync";
+import { getDb } from "@/lib/db";
 import { isEmail, str, rateLimited, clientKey } from "@/lib/validate";
 
 /* Newsletter subscribers are kept in memory alongside other demo data. */
@@ -20,9 +23,15 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "Enter a valid email address." }, { status: 422 });
   }
   subs.add(email);
+  await insertNewsletterNeon(newId("sub"), email, new Date().toISOString());
   return NextResponse.json({ ok: true }, { status: 201 });
 }
 
 export async function GET() {
+  const sql = getDb();
+  if (sql) {
+    const rows = await sql`SELECT COUNT(*)::int AS cnt FROM newsletter_subscribers`;
+    return NextResponse.json({ count: Number(rows[0]?.cnt ?? subs.size) });
+  }
   return NextResponse.json({ count: subs.size });
 }

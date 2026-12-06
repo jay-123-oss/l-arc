@@ -9,6 +9,7 @@
     "lint": "eslint"
   },
   "dependencies": {
+    "@neondatabase/serverless": "^1.2.2",
     "@splidejs/splide": "^4.1.4",
     "@types/three": "^0.187.0",
     "gsap": "^3.15.1",

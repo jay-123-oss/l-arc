@@ -20,14 +20,30 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [name, setName] = useState("");
   const [submitted, setSubmitted] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!email.trim()) return;
+    if (!email.trim() || !password) return;
+    setError(null);
     setSubmitted(true);
-    setTimeout(() => {
+    try {
+      const res = await fetch("/api/auth/learner", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode, name, email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setError(data.error || "Something went wrong.");
+        setSubmitted(false);
+        return;
+      }
       router.push("/courses");
-    }, 900);
+    } catch {
+      setError("Network error. Please try again.");
+      setSubmitted(false);
+    }
   };
 
   return (
@@ -192,6 +208,21 @@ export default function LoginPage() {
               marginTop: "22px",
             }}
           >
+            {error && (
+              <div
+                style={{
+                  fontSize: "12.5px",
+                  color: "#8b261d",
+                  background: "rgba(139,38,29,0.08)",
+                  padding: "8px 12px",
+                  borderRadius: "4px",
+                  textAlign: "left",
+                }}
+              >
+                {error}
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setMode("login")}
@@ -208,6 +239,21 @@ export default function LoginPage() {
             >
               Login
             </button>
+            {error && (
+              <div
+                style={{
+                  fontSize: "12.5px",
+                  color: "#8b261d",
+                  background: "rgba(139,38,29,0.08)",
+                  padding: "8px 12px",
+                  borderRadius: "4px",
+                  textAlign: "left",
+                }}
+              >
+                {error}
+              </div>
+            )}
+
             <button
               type="button"
               onClick={() => setMode("signup")}
@@ -293,6 +339,21 @@ export default function LoginPage() {
                 outline: "none",
               }}
             />
+
+            {error && (
+              <div
+                style={{
+                  fontSize: "12.5px",
+                  color: "#8b261d",
+                  background: "rgba(139,38,29,0.08)",
+                  padding: "8px 12px",
+                  borderRadius: "4px",
+                  textAlign: "left",
+                }}
+              >
+                {error}
+              </div>
+            )}
 
             <button
               type="submit"

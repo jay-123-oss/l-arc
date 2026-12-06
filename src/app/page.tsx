@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { FrequencyHome } from "@/components/frequency-home";
 import { getPublishedCourses, getPublishedEvents, getPublishedArticles, sortByStart } from "@/lib/store";
+import { syncStoreFromNeon } from "@/lib/db-sync";
 import { stories } from "@/lib/seed";
 import { site } from "@/lib/site";
 
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
+  await syncStoreFromNeon();
   const courses = getPublishedCourses();
   const allEvents = getPublishedEvents();
   const upcomingEvent =

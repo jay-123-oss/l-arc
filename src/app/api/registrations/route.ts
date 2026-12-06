@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { store, newId, getEventBySlug } from "@/lib/store";
+import { insertRegistrationNeon } from "@/lib/db-sync";
 import { validate, str, stripDangerous, rateLimited, clientKey } from "@/lib/validate";
 
 export async function POST(req: Request) {
@@ -63,6 +64,7 @@ export async function POST(req: Request) {
     createdAt: new Date().toISOString(),
   };
   store().registrations.push(record);
+  await insertRegistrationNeon(record);
 
   return NextResponse.json({ ok: true, id: record.id }, { status: 201 });
 }

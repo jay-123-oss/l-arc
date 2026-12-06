@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { store, newId } from "@/lib/store";
+import { insertEnquiryNeon } from "@/lib/db-sync";
 import { validate, str, stripDangerous, rateLimited, clientKey } from "@/lib/validate";
 
 export async function POST(req: Request) {
@@ -64,7 +65,7 @@ export async function POST(req: Request) {
   };
 
   store().enquiries.unshift(record);
+  await insertEnquiryNeon(record);
 
-  // A real build emails the right queue here; the admin inbox is the demo sink.
   return NextResponse.json({ ok: true, id: record.id }, { status: 201 });
 }
