@@ -73,6 +73,9 @@ export function SiteFooter() {
                 <Link href="/instructors" className="f_link w-inline-block">
                   <div>For Instructors</div>
                 </Link>
+                <Link href="/fellowship" className="f_link w-inline-block">
+                  <div>Fellowships</div>
+                </Link>
                 <Link href="/partnerships" className="f_link w-inline-block">
                   <div>Partnerships</div>
                 </Link>

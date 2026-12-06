@@ -59,7 +59,7 @@ const EXPLORE_GROUPS = [
     items: [
       { label: "Skill Training", desc: "Industry-ready engineering paths", href: "/platform" },
       { label: "Placement Prep", desc: "Timed coding contests & editorials", href: "/features/coding-contests" },
-      { label: "Fellowships", desc: "Cohort-based research & fellowships", href: "/partnerships" },
+      { label: "Fellowships", desc: "Silver, Gold & Diamond app plans", href: "/fellowship" },
       { label: "Internships", desc: "Student pathways & portfolio proof", href: "/students" },
       { label: "1-on-1 Mentorship", desc: "Direct guidance from practitioners", href: "/features/one-to-one-interaction" },
     ],
@@ -217,9 +217,9 @@ export function SiteHeader() {
             <div className="number_menu"><div>3.</div></div>
             <div className="menu_link"><div>Workshops &amp; Placements</div></div>
           </Link>
-          <Link href="/partnerships" className="line_menu w-inline-block" onClick={() => setMobileOpen(false)}>
+          <Link href="/fellowship" className="line_menu w-inline-block" onClick={() => setMobileOpen(false)}>
             <div className="number_menu"><div>4.</div></div>
-            <div className="menu_link"><div>Fellowships &amp; Internships</div></div>
+            <div className="menu_link"><div>Fellowships</div></div>
           </Link>
           <Link href="/mobile-app" className="line_menu w-inline-block" onClick={() => setMobileOpen(false)}>
             <div className="number_menu"><div>5.</div></div>
